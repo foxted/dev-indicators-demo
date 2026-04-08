@@ -19,7 +19,10 @@
       }
     ],
     "paths": {
-      "@/*": ["./*"]
+      "@/*": ["./*"],
+      "rsc-boundary/dist/fiber-utils.js": [
+        "./node_modules/rsc-boundary/dist/fiber-utils"
+      ]
     }
   },
   "include": [

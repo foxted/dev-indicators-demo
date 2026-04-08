@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { RscBoundaryProvider } from "rsc-boundary";
+import { RscBoundaryDevtoolsBridge } from "./rsc-boundary-devtools-bridge";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -27,7 +29,12 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <RscBoundaryProvider>
+          <RscBoundaryDevtoolsBridge />
+          {children}
+        </RscBoundaryProvider>
+      </body>
     </html>
   );
 }

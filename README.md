@@ -1,36 +1,22 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Dev indicators demo
 
-## Getting Started
+Small [Next.js](https://nextjs.org) app that registers custom devtools plugins via [`dev-indicators.tsx`](./dev-indicators.tsx) (see `devtools-*.tsx`).
 
-First, run the development server:
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Note for Next.js maintainers
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+**This repository is only the runnable companion** to my Next.js **feature request** for a devtools / dev-indicators extension API. The request is where I describe the design; this app is here so you can try it: custom plugins are wired up from [`dev-indicators.tsx`](./dev-indicators.tsx) (for example the RSC boundary devtools in `devtools-*.tsx`).
 
-## Learn More
+It **does not** target a published `next` release. `package.json` pins:
 
-To learn more about Next.js, take a look at the following resources:
+`next` → [`foxted/next.js`](https://github.com/foxted/next.js) branch [`feat/devtools-plugins`](https://github.com/foxted/next.js/tree/feat/devtools-plugins), package path `packages/next` (see the `github:…#…&path:…` dependency).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The git dependency ships **source only** (no committed `dist/`). If `next` fails to start after install, build `packages/next` from a clone of that branch (see the upstream monorepo’s build docs), or temporarily point `next` at a local built `packages/next` with `file:…`.
